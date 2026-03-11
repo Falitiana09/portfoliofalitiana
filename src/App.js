@@ -100,7 +100,7 @@ function App() {
       id: 3, 
       title: "Restau-food", 
       category: "Setup", 
-      description: "Docker, Nginx, Linux",
+      description: "php, phpMyAdmin",
       icon: <FiSettings />,
       img: restau
     },
