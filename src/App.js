@@ -89,7 +89,7 @@ function App() {
     },
     { 
       id: 2, 
-      title: "Site e-commerce", 
+      title: "Empreintes Digitale", 
       category: "Mobile", 
       description: "React Native, Express",
       icon: <FiSmartphone />,
@@ -98,7 +98,7 @@ function App() {
     },
     { 
       id: 3, 
-      title: "Restau-famousse", 
+      title: "Restau-food", 
       category: "Setup", 
       description: "Docker, Nginx, Linux",
       icon: <FiSettings />,
@@ -108,7 +108,7 @@ function App() {
       id: 4, 
       title: "Site e-commerce", 
       category: "Web", 
-      description: "Next.js, Tailwind, Prisma",
+      description: "vue.js, node.js",
       icon: <FiMonitor />,
       img: siteec
     },
