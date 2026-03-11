@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./App.css";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import profile from "./assets/profile.png";
 import webmessage from "./assets/webmessage.png";
 import siteec from "./assets/site e-commerce.png";
@@ -14,22 +14,20 @@ import {
   FaHome, FaUser, FaCode, FaProjectDiagram, FaEnvelope, 
   FaGithub, FaLinkedin, FaFacebook, FaWhatsapp, FaDownload,
   FaMapMarkerAlt, FaLaptopCode, FaServer, FaDatabase, FaMobileAlt,
-  FaWrench, FaBars, FaTimes, FaReact, FaNodeJs, FaPython, FaPhp,
-  FaHtml5, FaCss3Alt, FaJs, FaBootstrap, FaGitAlt, FaDocker,
+  FaHtml5, FaCss3Alt, FaJs, FaReact, FaBootstrap, FaGitAlt, FaDocker,
   FaExternalLinkAlt, FaEnvelopeOpenText, FaPhoneAlt, FaGlobe,
-  FaVuejs, FaAngular, FaNpm, FaYarn, FaFigma, FaPenNib, FaAward,
-  FaRocket, FaUsers, FaClock, FaCheckCircle
+  FaVuejs, FaAngular, FaNodeJs, FaPython, FaPhp, FaNpm, FaYarn, FaFigma, FaPenNib,
+  FaBars, FaTimes
 } from "react-icons/fa";
 
 import { 
   SiExpress, SiMongodb, SiMysql, SiPostgresql, SiBabel,
-  SiTypescript, SiTailwindcss, SiFirebase, SiFlutter,
+  SiTypescript, SiTailwindcss, SiFirebase,
   SiNextdotjs, SiNuxt
 } from "react-icons/si";
 
 // Importer les icônes pour les projets
 import { FiGrid, FiMonitor, FiSmartphone, FiSettings } from "react-icons/fi";
-import { GrDocumentPdf } from "react-icons/gr";
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
