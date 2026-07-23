@@ -1,15 +1,82 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "./App.css";
 import { motion, AnimatePresence } from "framer-motion";
+
+// Sary avy amin'ny portfolio
 import profile from "./assets/profile.png";
-import webmessage from "./assets/webmessage.png";
-import siteec from "./assets/site-ecommerce.png";
-import ping from "./assets/pingbol.png";
-import emp from "./assets/empreint.png";
+
+// Sary ho an'ny Presence
+import presence1 from "./assets/presence/01 Chargement.PNG";
+import presence2 from "./assets/presence/02 Accueil.PNG";
+import presence3 from "./assets/presence/04 Inscription.PNG";
+import presence4 from "./assets/presence/06 Listes.PNG";
+import presence5 from "./assets/presence/08 Deatlli confirme.PNG";
+import presence6 from "./assets/presence/08 Detaille.PNG";
+import presence7 from "./assets/presence/10 Modification.PNG";
+import presence8 from "./assets/presence/12 Connexion.PNG";
+import presence9 from "./assets/presence/14 compte.PNG";
+import presence10 from "./assets/presence/14 status.PNG";
+import presence11 from "./assets/presence/16 present.PNG";
+import presence12 from "./assets/presence/18 abs.PNG";
+import presence13 from "./assets/presence/20 touts.PNG";
+import presence14 from "./assets/presence/22 Status.PNG";
+import presence15 from "./assets/presence/24 histogramme.PNG";
+import presence16 from "./assets/presence/26 Aide.PNG";
+import presence17 from "./assets/presence/28 parametre.PNG";
+
+// Sary ho an'ny Linkedboost
+import lb1 from "./assets/linkedboost/screen.jpg";
+import lb2 from "./assets/linkedboost/screen01.jpg";
+import lb3 from "./assets/linkedboost/screen02.jpg";
+import lb4 from "./assets/linkedboost/screen03.jpg";
+import lb5 from "./assets/linkedboost/screen04.jpg";
+import lb6 from "./assets/linkedboost/screen05.jpg";
+import lb7 from "./assets/linkedboost/screen06.jpg";
+import lb8 from "./assets/linkedboost/screen07.jpg";
+import lb9 from "./assets/linkedboost/screen08.jpg";
+import lb10 from "./assets/linkedboost/screen09.jpg";
+import lb11 from "./assets/linkedboost/screen10.jpg";
+import lb12 from "./assets/linkedboost/screen11.jpg";
+import lb13 from "./assets/linkedboost/screen12.jpg";
+import lb14 from "./assets/linkedboost/screen13.jpg";
+import lb15 from "./assets/linkedboost/screen14.jpg";
+import lb16 from "./assets/linkedboost/screen15.jpg";
+
+// Sary ho an'ny e.Marketshop.F
+import m1 from "./assets/market/screen.jpg";
+import m2 from "./assets/market/screen01.jpg";
+import m3 from "./assets/market/screen02.jpg";
+import m4 from "./assets/market/screen03.jpg";
+import m5 from "./assets/market/screen04.jpg";
+import m6 from "./assets/market/screen05.jpg";
+import m7 from "./assets/market/screen06.jpg";
+import m8 from "./assets/market/screen07.jpg";
+import m9 from "./assets/market/screen08.jpg";
+import m10 from "./assets/market/screen09.jpg";
+import m11 from "./assets/market/screen10.jpg";
+import m12 from "./assets/market/screen11.jpg";
+import m13 from "./assets/market/screen12.jpg";
+import m14 from "./assets/market/screen13.jpg";
+import m15 from "./assets/market/screen14.jpg";
+import m16 from "./assets/market/screen15.jpg";
+import m17 from "./assets/market/screen16.jpg";
+import m18 from "./assets/market/screen17.jpg";
+import m19 from "./assets/market/screen18.jpg";
+import m20 from "./assets/market/screen19.jpg";
+import m21 from "./assets/market/screen20.jpg";
+import m22 from "./assets/market/screen21.jpg";
+import m23 from "./assets/market/screen22.jpg";
+import m24 from "./assets/market/screen23.jpg";
+
+// Sary ho an'ny projets Setup
 import restau from "./assets/restau.png";
 import pharm from "./assets/pharm.png";
+import emp from "./assets/empreint.png";
+import linkeds from "./assets/logo.png";
+import mark from "./assets/mark.png";
+import foot from "./assets/foot.jpeg";
 
-// Importer les icônes depuis react-icons
+// Importer les icônes
 import { 
   FaHome, FaUser, FaCode, FaProjectDiagram, FaEnvelope, 
   FaGithub, FaLinkedin, FaFacebook, FaWhatsapp, FaDownload,
@@ -21,7 +88,8 @@ import {
   FaBriefcase, FaEye, FaCog,
   FaCheckCircle, FaStar, FaUserTie, FaStore,
   FaShoppingCart, FaFutbol, FaClock, FaUsers,
-  FaTimesCircle, FaChevronLeft, FaChevronRight, FaCircle
+  FaTimesCircle, FaChevronLeft, FaChevronRight,
+  FaChevronDown, FaLock, FaMobile
 } from "react-icons/fa";
 
 import { 
@@ -38,24 +106,53 @@ function App() {
   const [darkMode, setDarkMode] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [demoType, setDemoType] = useState("presence");
+  const [actionModal, setActionModal] = useState(null); // "download", "inaccessible", null
+  const timerRef = useRef(null);
+  const progressRef = useRef(null);
   
-  // Static text - tsy misy typing effect intsony
   const fullText = "Full Stack Developer";
 
-  // Données des images pour le diaporama
-  const demoImages = [
-    profile, webmessage, siteec, ping, emp, restau, pharm,
-    profile, webmessage, siteec, ping, emp, restau, pharm
+  // Sary ho an'ny Presence
+  const presenceImages = [
+    presence1, presence2, presence3, presence4, presence5,
+    presence6, presence7, presence8, presence9, presence10,
+    presence11, presence12, presence13, presence14, presence15,
+    presence16, presence17
   ];
+
+  // Sary ho an'ny Linkedboost
+  const linkedboostImages = [
+    lb1, lb2, lb3, lb4, lb5, lb6, lb7, lb8, lb9, lb10,
+    lb11, lb12, lb13, lb14, lb15, lb16
+  ];
+
+  // Sary ho an'ny e.Marketshop.F
+  const marketImages = [
+    m1, m2, m3, m4, m5, m6, m7, m8, m9, m10,
+    m11, m12, m13, m14, m15, m16, m17, m18, m19, m20,
+    m21, m22, m23, m24
+  ];
+
+  // Mamaritra hoe iza no sary ampiasaina
+  const getCurrentImages = () => {
+    if (demoType === "linkedboost") return linkedboostImages;
+    if (demoType === "market") return marketImages;
+    return presenceImages;
+  };
+
+  const currentImages = getCurrentImages();
 
   // Toggle dark mode
   useEffect(() => {
     document.body.className = darkMode ? "dark" : "light";
   }, [darkMode]);
 
-  // Bloquer le scroll quand le modal est ouvert
+  // Bloquer le scroll
   useEffect(() => {
-    if (modalOpen) {
+    if (modalOpen || actionModal) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "auto";
@@ -63,7 +160,40 @@ function App() {
     return () => {
       document.body.style.overflow = "auto";
     };
-  }, [modalOpen]);
+  }, [modalOpen, actionModal]);
+
+  // Timer ho an'ny diaporama
+  useEffect(() => {
+    if (modalOpen && isPlaying) {
+      setProgress(0);
+      if (timerRef.current) clearInterval(timerRef.current);
+      if (progressRef.current) clearInterval(progressRef.current);
+
+      progressRef.current = setInterval(() => {
+        setProgress(prev => {
+          if (prev >= 100) return 100;
+          return prev + 0.5;
+        });
+      }, 30);
+
+      timerRef.current = setTimeout(() => {
+        if (currentSlide < currentImages.length - 1) {
+          setCurrentSlide(prev => prev + 1);
+        } else {
+          closeModal();
+        }
+      }, 3000);
+
+      return () => {
+        if (timerRef.current) clearTimeout(timerRef.current);
+        if (progressRef.current) clearInterval(progressRef.current);
+      };
+    }
+  }, [modalOpen, currentSlide, isPlaying, currentImages.length]);
+
+  useEffect(() => {
+    if (progress >= 100) setProgress(0);
+  }, [progress]);
 
   const fadeUp = {
     hidden: { opacity: 0, y: 60 },
@@ -81,7 +211,7 @@ function App() {
     },
   };
 
-  // Skills - sans lien (tanisaina fotsiny)
+  // Skills
   const skillsData = {
     frontend: [
       { name: "HTML", icon: <FaHtml5 /> },
@@ -120,95 +250,126 @@ function App() {
     ],
   };
 
-  // Projets mis à jour
+  // Projets
   const projectsData = [
-  { 
-    id: 1, 
-    title: "Linkedboost", 
-    category: "Web", 
-    description: "Réseau social professionnel moderne",
-    icon: <FaUsers />,
-    img: webmessage,
-    demo: "#",
-    code: "https://github.com/Falitiana09"
-  },
-  { 
-    id: 2, 
-    title: "e.Marketshop.F", 
-    category: "Web", 
-    description: "Plateforme e-commerce complète",
-    icon: <FaShoppingCart />,
-    img: siteec,
-    demo: "#",
-    code: "https://github.com/Falitiana09"
-  },
-  { 
-    id: 3, 
-    title: "Presence", 
-    category: "Mobile", 
-    description: "Application de gestion de présence",
-    icon: <FaClock />,
-    img: emp,
-    demo: "#",
-    code: "https://github.com/Falitiana09"
-  },
-  { 
-    id: 4, 
-    title: "Footchall", 
-    category: "Mobile", 
-    description: "Application de gestion de foot",
-    icon: <FaFutbol />,
-    img: ping,
-    demo: "#",
-    code: "https://github.com/Falitiana09"
-  },
-  { 
-    id: 5, 
-    title: "Restau-food", 
-    category: "Setup", 
-    description: "php, phpMyAdmin",
-    icon: <FiSettings />,
-    img: restau,
-    demo: "#",
-    code: "https://github.com/Falitiana09"
-  },
-  { 
-    id: 6, 
-    title: "Pharmacie Miantsa", 
-    category: "Setup", 
-    description: "Java, Postgres",
-    icon: <FiSettings />,
-    img: pharm,
-    demo: "#",
-    code: "https://github.com/Falitiana09"
-  },
-];
+    { 
+      id: 1, 
+      title: "Linkedboost", 
+      category: "Web", 
+      description: "Réseau social professionnel moderne",
+      icon: <FaUsers />,
+      img: linkeds,
+      demoType: "linkedboost",
+      code: "https://github.com/Falitiana09"
+    },
+    { 
+      id: 2, 
+      title: "e.Marketshop.F", 
+      category: "Web", 
+      description: "Plateforme e-commerce complète",
+      icon: <FaShoppingCart />,
+      img: mark,
+      demoType: "market",
+      code: "https://github.com/Falitiana09"
+    },
+    { 
+      id: 3, 
+      title: "Presence", 
+      category: "Mobile", 
+      description: "Application de gestion de présence",
+      icon: <FaClock />,
+      img: emp,
+      demoType: "presence",
+      code: "https://github.com/Falitiana09"
+    },
+    { 
+      id: 4, 
+      title: "Footchall", 
+      category: "Mobile", 
+      description: "Application de gestion de foot",
+      icon: <FaFutbol />,
+      img: foot,
+      demoType: "download", // Spécial: téléchargement APK
+      code: "https://github.com/Falitiana09"
+    },
+    { 
+      id: 5, 
+      title: "Restau-food", 
+      category: "Setup", 
+      description: "php, phpMyAdmin",
+      icon: <FiSettings />,
+      img: restau,
+      demoType: "inaccessible", // Spécial: inaccessible
+      code: "https://github.com/Falitiana09"
+    },
+    { 
+      id: 6, 
+      title: "Pharmacie Miantsa", 
+      category: "Setup", 
+      description: "Java, Postgres",
+      icon: <FiSettings />,
+      img: pharm,
+      demoType: "inaccessible", // Spécial: inaccessible
+      code: "https://github.com/Falitiana09"
+    },
+  ];
 
   const filteredProjects =
     filter === "Tous"
       ? projectsData
       : projectsData.filter((project) => project.category === filter);
 
-  // Fonctions du diaporama
-  const openModal = () => {
+  // Fonctions
+  const openModal = (type = "presence") => {
+    setActionModal(null);
+    setDemoType(type);
     setModalOpen(true);
     setCurrentSlide(0);
+    setProgress(0);
+    setIsPlaying(true);
+  };
+
+  const openActionModal = (type) => {
+    setModalOpen(false);
+    setActionModal(type);
   };
 
   const closeModal = () => {
     setModalOpen(false);
+    setActionModal(null);
+    setIsPlaying(true);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    if (progressRef.current) clearInterval(progressRef.current);
+  };
+
+  const closeActionModal = () => {
+    setActionModal(null);
   };
 
   const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % demoImages.length);
+    if (currentSlide < currentImages.length - 1) {
+      setCurrentSlide(prev => prev + 1);
+      setProgress(0);
+    } else {
+      closeModal();
+    }
   };
 
   const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + demoImages.length) % demoImages.length);
+    if (currentSlide > 0) {
+      setCurrentSlide(prev => prev - 1);
+      setProgress(0);
+    }
   };
 
   const goToSlide = (index) => {
     setCurrentSlide(index);
+    setProgress(0);
+  };
+
+  const togglePlay = () => {
+    setIsPlaying(!isPlaying);
+    if (!isPlaying) setProgress(0);
   };
 
   return (
@@ -256,9 +417,9 @@ function App() {
           {[
             { to: "#home", icon: <FaHome />, label: "Accueil" },
             { to: "#about", icon: <FaUser />, label: "Profil" },
+            { to: "#experience", icon: <FaUserTie />, label: "Expérience" },
             { to: "#skills", icon: <FaCode />, label: "Compétences" },
             { to: "#projects", icon: <FaProjectDiagram />, label: "Projets" },
-            { to: "#experience", icon: <FaUserTie />, label: "Expérience" },
             { to: "#contact", icon: <FaEnvelope />, label: "Contact" },
           ].map((link) => (
             <li key={link.to}>
@@ -365,7 +526,8 @@ function App() {
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5 }}
         >
-          
+          <FaChevronDown />
+          <p>Défiler</p>
         </motion.div>
       </section>
 
@@ -492,7 +654,6 @@ function App() {
 
           <div className="experience-content">
             <motion.div className="experience-timeline" variants={fadeUp}>
-              {/* 2025-2026 : e.Martket-shop.F */}
               <div className="exp-item">
                 <div className="exp-header">
                   <span className="exp-year">2025 - 2026</span>
@@ -514,7 +675,6 @@ function App() {
                 </div>
               </div>
 
-              {/* 2024-2025 : Stagiaire Développeur */}
               <div className="exp-item">
                 <div className="exp-header">
                   <span className="exp-year">2024 - 2025</span>
@@ -535,7 +695,6 @@ function App() {
                 </div>
               </div>
 
-              {/* 2023-2024 : Projets académiques */}
               <div className="exp-item">
                 <div className="exp-header">
                   <span className="exp-year">2023 - 2024</span>
@@ -563,7 +722,7 @@ function App() {
         </motion.div>
       </section>
 
-      {/* SKILLS - SANS LIEN */}
+      {/* SKILLS */}
       <section id="skills" className="skills">
         <motion.div
           initial="hidden"
@@ -669,9 +828,20 @@ function App() {
                       }}
                     />
                     <div className="project-overlay">
-                      <button onClick={openModal} className="project-link">
+                      <button 
+                        onClick={() => {
+                          if (project.demoType === "download") {
+                            openActionModal("download");
+                          } else if (project.demoType === "inaccessible") {
+                            openActionModal("inaccessible");
+                          } else {
+                            openModal(project.demoType || "presence");
+                          }
+                        }} 
+                        className="project-link"
+                      >
                         <FaEye style={{ marginRight: "5px" }} />
-                        Demo
+                        {project.demoType === "download" ? "Télécharger" : "Demo"}
                       </button>
                       <a href={project.code} className="project-link" target="_blank" rel="noopener noreferrer">
                         <FaCode style={{ marginRight: "5px" }} />
@@ -697,7 +867,7 @@ function App() {
         </motion.div>
       </section>
 
-      {/* MODAL DIAPORAMA */}
+      {/* MODAL DIAPORAMA — FULL SCREEN */}
       <AnimatePresence>
         {modalOpen && (
           <motion.div 
@@ -709,12 +879,29 @@ function App() {
           >
             <motion.div 
               className="modal-content"
-              initial={{ scale: 0.8, opacity: 0 }}
+              initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
+              exit={{ scale: 0.9, opacity: 0 }}
               transition={{ type: "spring", damping: 25 }}
               onClick={(e) => e.stopPropagation()}
             >
+              {/* Progression bars */}
+              <div className="modal-progress-bars">
+                {currentImages.map((_, index) => (
+                  <div 
+                    key={index} 
+                    className={`modal-progress-bar ${index === currentSlide ? "active" : ""} ${index < currentSlide ? "completed" : ""}`}
+                  >
+                    <div 
+                      className="modal-progress-fill" 
+                      style={{ 
+                        width: index === currentSlide ? `${progress}%` : index < currentSlide ? "100%" : "0%"
+                      }}
+                    />
+                  </div>
+                ))}
+              </div>
+
               <button className="modal-close" onClick={closeModal}>
                 <FaTimesCircle />
               </button>
@@ -726,13 +913,15 @@ function App() {
 
                 <div className="modal-slide-container">
                   <img 
-                    src={demoImages[currentSlide]} 
+                    src={currentImages[currentSlide]} 
                     alt={`Diaporama ${currentSlide + 1}`}
                     className="modal-slide-image"
                   />
                   <div className="modal-slide-counter">
-                    {currentSlide + 1} / {demoImages.length}
+                    {currentSlide + 1} / {currentImages.length}
                   </div>
+                  <div className="modal-tap-area left" onClick={(e) => { e.stopPropagation(); prevSlide(); }} />
+                  <div className="modal-tap-area right" onClick={(e) => { e.stopPropagation(); nextSlide(); }} />
                 </div>
 
                 <button className="modal-nav next" onClick={nextSlide}>
@@ -741,16 +930,116 @@ function App() {
               </div>
 
               <div className="modal-dots">
-                {demoImages.map((_, index) => (
+                {currentImages.map((_, index) => (
                   <button
                     key={index}
                     className={`modal-dot ${index === currentSlide ? "active" : ""}`}
                     onClick={() => goToSlide(index)}
-                  >
-                    <FaCircle />
-                  </button>
+                  />
                 ))}
               </div>
+
+              <button className="modal-play-toggle" onClick={togglePlay}>
+                {isPlaying ? "⏸" : "▶"}
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* MODAL DOWNLOAD — FOOTCHALL */}
+      <AnimatePresence>
+        {actionModal === "download" && (
+          <motion.div 
+            className="modal-overlay action-modal"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={closeActionModal}
+          >
+            <motion.div 
+              className="modal-content action-content"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              transition={{ type: "spring", damping: 25 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button className="modal-close" onClick={closeActionModal}>
+                <FaTimesCircle />
+              </button>
+              
+              <div className="action-icon">
+                <FaMobile />
+              </div>
+              
+              <h2 className="action-title">Télécharger Footchall</h2>
+              <p className="action-description">
+                Téléchargez l'application Footchall pour gérer vos équipes et matchs de football.
+              </p>
+              
+              <div className="action-info">
+                <span>📱 Version: 1.0.0</span>
+                <span>📦 Taille: 15.4 MB</span>
+              </div>
+              
+              <a 
+                href="/assets/footchall.apk" 
+                download 
+                className="action-btn primary"
+                style={{ marginRight: "8px", color:'#000' }}
+              >
+                <FaDownload style={{ marginRight: "8px", color:'#000' }} />
+                Télécharger l'APK
+              </a>
+              
+              <button className="action-btn secondary" onClick={closeActionModal}>
+                Fermer
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* MODAL INACCESSIBLE — RESTO-FOOD & PHARMACIE */}
+      <AnimatePresence>
+        {actionModal === "inaccessible" && (
+          <motion.div 
+            className="modal-overlay action-modal"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={closeActionModal}
+          >
+            <motion.div 
+              className="modal-content action-content"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              transition={{ type: "spring", damping: 25 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button className="modal-close" onClick={closeActionModal}>
+                <FaTimesCircle />
+              </button>
+              
+              <div className="action-icon">
+                <FaLock />
+              </div>
+              
+              <h2 className="action-title">Accès non disponible</h2>
+              <p className="action-description">
+                Ce projet est actuellement en cours de développement ou n'est pas accessible au public.
+              </p>
+              
+              <div className="action-info">
+                <span>🔒 Statut: En développement</span>
+                <span>📅 Date prévue: Prochainement</span>
+              </div>
+              
+              <button className="action-btn secondary" onClick={closeActionModal}>
+                Fermer
+              </button>
             </motion.div>
           </motion.div>
         )}
